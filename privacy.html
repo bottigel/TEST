@@ -36,7 +36,7 @@
 <body>
 
 <h1>Informativa sul trattamento dei dati personali</h1>
-<p class="sub">Applicazione <strong>Brain Controller v4</strong> (<code>com.oms.braincontrollerv4</code>) — versione del documento 1.0, ultimo aggiornamento 19 agosto 2026.</p>
+<p class="sub">Applicazione <strong>Brain Controller v4</strong> (<code>com.oms.braincontrollerv4</code>) — versione del documento 1.3, ultimo aggiornamento 27 dicembre 2026.</p>
 
 <p>Questa informativa descrive quali dati tratta l'applicazione Brain Controller v4 per Android, con
 quali finalità e per quanto tempo, ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR).</p>
@@ -82,6 +82,25 @@ raggiungibile via Bluetooth l'applicazione non ha funzioni operative.</p>
       <td>Sì</td>
     </tr>
     <tr>
+      <td>Registro di cybersicurezza delle centraline</td>
+      <td>Righe lette dalla centralina Brain o Brain AXIS e conservate sul dispositivo: data e ora, evento
+          (accessi riusciti o respinti, scritture respinte, parametri o rete modificati, ora cambiata,
+          aggiornamenti del firmware), origine (telefono, PLC, centralina), livello di accesso, indirizzi
+          dei registri, codice elettronico della centralina. Non contiene nomi. Quando sarà attivo l'accesso
+          con biglietto personale, la riga conterrà anche il numero del biglietto: un codice che solo OMS
+          può ricondurre alla persona.</td>
+      <td>Sicurezza informatica della macchina e conservazione delle prove richieste dalla normativa sui
+          prodotti con elementi digitali e sulle macchine.</td>
+      <td>Sì</td>
+    </tr>
+    <tr>
+      <td>Interventi di assistenza</td>
+      <td>Inizio e fine dell'intervento, nome dell'utente che lo apre e lo chiude, stato della testa
+          all'inizio e alla fine.</td>
+      <td>Documentare l'intervento eseguito sulla macchina.</td>
+      <td>Solo se si usa la funzione</td>
+    </tr>
+    <tr>
       <td>Dati di funzionamento della macchina</td>
       <td>Contatori di produzione e di consumo, numeri di serie delle teste di reggiatura, andamenti storici
           letti dalla centralina o dal tag NFC della testa.</td>
@@ -89,9 +108,9 @@ raggiungibile via Bluetooth l'applicazione non ha funzioni operative.</p>
       <td>Sì</td>
     </tr>
     <tr>
-      <td>Posizione approssimativa</td>
-      <td>Coordinate approssimative (precisione dell'ordine del chilometro) rilevate al momento della lettura
-          dei dati della macchina.</td>
+      <td>Posizione</td>
+      <td>Coordinate, precise o approssimative a scelta dell'utente, arrotondate dall'applicazione a circa 100 metri
+          e rilevate al momento della lettura dei dati della macchina.</td>
       <td>Sapere in quale stabilimento o cantiere si trova la macchina a cui i dati si riferiscono.</td>
       <td><strong>No</strong></td>
     </tr>
@@ -103,31 +122,61 @@ raggiungibile via Bluetooth l'applicazione non ha funzioni operative.</p>
   operazioni dell'utente: nel registro delle attività il campo posizione resta sempre vuoto. Il permesso di
   localizzazione è facoltativo: se viene negato, o se la localizzazione del dispositivo è disattivata,
   l'applicazione continua a funzionare normalmente e i dati vengono salvati senza posizione. L'applicazione
-  non effettua alcun rilevamento di posizione in background: legge la posizione solo mentre è in uso e solo
-  quando sta acquisendo dati dalla macchina.
+  non effettua alcun rilevamento di posizione in background: legge la posizione solo mentre è in uso e la
+  salva solo quando acquisisce dati dalla macchina.
 </div>
+
+<h2>3-bis. Report tecnici su guasti ed errori</h2>
+<p>Quando la comunicazione con una testa ha un problema, l'applicazione lo annota sul telefono: tipo di
+problema, testa (numero di serie, modello, versione firmware), versione dell'applicazione e nome utente.
+Il report esce dal telefono solo se scegli di inviarlo: con la casella dedicata, che non è spuntata e che
+puoi togliere in ogni momento da Impostazioni app, oppure rispondendo alla richiesta dopo un problema.
+L'invio è una mail verso una casella OMS, quindi OMS vede anche il tuo indirizzo di posta. Il file è cifrato:
+può aprirlo solo OMS. Lo stesso vale per la copia per OMS di una Fotografia della testa. La copia leggibile di
+una Fotografia la condividi tu, con chi scegli tu.</p>
 
 <h2>4. Dove finiscono i dati</h2>
 <p><strong>I dati restano sul dispositivo.</strong> Vengono salvati in un archivio locale interno
 all'applicazione e non vengono trasmessi ad alcun server, né dal titolare né da terzi. Non sono previsti
 backup automatici su servizi cloud: l'applicazione ha il backup di sistema disattivato.</p>
 
-<p>L'unica connessione a Internet effettuata dall'applicazione è il download dei manuali e dei video di
-manutenzione, che avviene tramite connessione cifrata (HTTPS) da un archivio pubblico ospitato su GitHub.
-In occasione di quel download il fornitore del servizio di hosting può registrare, nei propri log tecnici,
-l'indirizzo IP da cui la richiesta proviene. Con quella richiesta non viene inviato alcun dato dell'utente,
-della macchina o della posizione.</p>
+<p>L'applicazione si collega a Internet per scaricare, tramite connessione cifrata (HTTPS) da un archivio
+pubblico ospitato su GitHub: i manuali e i video di manutenzione, i file di aggiornamento del firmware con
+l'elenco delle versioni disponibili, e il file con la versione minima dell'applicazione. In occasione di quei
+download il fornitore del servizio di hosting può registrare, nei propri log tecnici, l'indirizzo IP da cui la
+richiesta proviene. Con quelle richieste non viene inviato alcun dato dell'utente, della macchina o della
+posizione.</p>
+
+<p><strong>Assistenza remota.</strong> Solo se l'utente la avvia, l'applicazione si collega al server di
+assistenza indicato nelle impostazioni: per la durata della sessione i dati letti dalla macchina passano da
+quel server, insieme all'identificativo del dispositivo. Vanno confermati sul dispositivo le modifiche
+di ricette, parametri della testa e dei motori, i comandi di salvataggio e riavvio della scheda e
+l'accensione del movimento dei motori, se chiesti a distanza.</p>
 
 <h2>5. Permessi richiesti</h2>
 <table>
   <thead><tr><th>Permesso</th><th>Perché serve</th></tr></thead>
   <tbody>
     <tr><td>Dispositivi nelle vicinanze (Bluetooth)</td><td>Trovare e collegarsi alla centralina della macchina. Dichiarato esplicitamente come non utilizzabile per ricavare la posizione.</td></tr>
-    <tr><td>Posizione approssimativa</td><td>Facoltativo. Associare i dati della macchina al luogo in cui la macchina si trova.</td></tr>
+    <tr><td>Posizione, precisa o approssimativa</td><td>Facoltativo. Associare i dati della macchina al luogo in cui la macchina si trova.</td></tr>
     <tr><td>NFC</td><td>Leggere il tag della testa di reggiatura, funzione utilizzabile anche a macchina spenta.</td></tr>
-    <tr><td>Internet</td><td>Scaricare manuali e video di manutenzione.</td></tr>
+    <tr><td>Internet</td><td>Scaricare manuali, video, aggiornamenti del firmware e versione minima dell'applicazione; assistenza remota, solo se avviata dall'utente.</td></tr>
   </tbody>
 </table>
+
+<div class="note">
+  <strong>Sulla fotocamera.</strong> L'applicazione <em>non</em> chiede il permesso di usare la fotocamera.
+  Per leggere il codice QR stampato sull'etichetta della centralina (che contiene il numero di serie della
+  scheda, il suo indirizzo Bluetooth e il PIN Bluetooth) si serve del lettore di codici di Google Play
+  services (Google Code Scanner, solo su Android; la versione per iOS non legge il QR e non usa la
+  fotocamera): la schermata della fotocamera è quella del sistema, si apre solo quando l'utente tocca
+  "Leggi QR" e all'applicazione arriva soltanto il testo del codice. Nessuna immagine viene salvata o
+  trasmessa dall'applicazione, e il PIN letto non viene memorizzato. Il lettore è un componente di Google (ML Kit):
+  quando viene usato, Google può raccogliere dati diagnostici e di utilizzo del lettore stesso (per esempio
+  informazioni sul dispositivo e sull'applicazione, prestazioni, configurazione), secondo l'informativa di
+  Google per Google Play services e ML Kit. Il contenuto del codice letto e le immagini della fotocamera non
+  fanno parte di questi dati.
+</div>
 
 <h2>6. Cosa l'applicazione non fa</h2>
 <ul>
@@ -135,20 +184,26 @@ della macchina o della posizione.</p>
   <li>Non contiene strumenti di analisi statistica, tracciamento o profilazione di terze parti.</li>
   <li>Non cede né vende dati a terzi.</li>
   <li>Non effettua decisioni automatizzate che producano effetti giuridici sulle persone.</li>
-  <li>Non raccoglie rubrica, fotografie, microfono, fotocamera o cronologia di navigazione.</li>
+  <li>Non raccoglie rubrica, fotografie, microfono o cronologia di navigazione. Non scatta né salva
+      immagini: la fotocamera la usa solo il lettore di sistema per il QR dell'etichetta (punto 5).</li>
 </ul>
 
 <h2>7. Base giuridica</h2>
 <p>Il trattamento si fonda sul <strong>legittimo interesse</strong> (art. 6.1.f GDPR) a garantire la
 tracciabilità tecnica degli interventi eseguiti su macchinari industriali, la ricostruzione dei guasti e la
-sicurezza di funzionamento. La rilevazione della posizione approssimativa avviene solo previo consenso
+sicurezza di funzionamento. La rilevazione della posizione avviene solo previo consenso
 esplicito prestato tramite il permesso di sistema Android, revocabile in qualsiasi momento dalle
 impostazioni del dispositivo.</p>
 
 <h2>8. Conservazione</h2>
 <p>I dati restano sul dispositivo finché l'applicazione è installata. La <strong>disinstallazione
-dell'applicazione elimina definitivamente</strong> l'archivio locale, registro delle attività compreso.
-È inoltre prevista una cancellazione automatica delle registrazioni più vecchie di dodici mesi.</p>
+dell'applicazione elimina definitivamente</strong> l'archivio locale, registro delle attività e registro di
+cybersicurezza compresi.</p>
+<p>La cancellazione automatica delle registrazioni del registro delle attività più vecchie di dodici mesi
+riguarda solo quelle già trasferite a un archivio centrale. Oggi l'applicazione non trasferisce dati, quindi
+il registro resta sul dispositivo finché l'applicazione è installata. Le righe del registro di
+cybersicurezza non si cancellano da sole e non vengono tolte quando si rimuove una testa dall'elenco
+dell'applicazione: servono come prova.</p>
 
 <h2>9. Diritti dell'interessato</h2>
 <p>Agli interessati spettano i diritti previsti dagli articoli da 15 a 22 del GDPR: accesso, rettifica,
@@ -166,7 +221,7 @@ dell'applicazione.</p>
 <hr>
 
 <h1 lang="en">Privacy Policy</h1>
-<p class="sub" lang="en"><strong>Brain Controller v4</strong> (<code>com.oms.braincontrollerv4</code>) — document version 1.0, last updated 19 August 2026.</p>
+<p class="sub" lang="en"><strong>Brain Controller v4</strong> (<code>com.oms.braincontrollerv4</code>) — document version 1.3, last updated 27 December 2026.</p>
 
 <div lang="en">
 <h2>1. Data controller</h2>
@@ -183,42 +238,70 @@ the app has no usable functions.</p>
   <li><strong>Login credentials</strong> — user name and assigned role. Passwords are not stored in clear text. Purpose: authentication and role-based access.</li>
   <li><strong>Device identifier</strong> — a technical identifier of the phone or tablet. Purpose: identifying which device performed an operation on the machine.</li>
   <li><strong>Activity log</strong> — write operations performed on the machine: timestamp, user, role, parameter changed, previous and new value, outcome; plus login, logout and denied attempts. Purpose: technical traceability of maintenance work, fault reconstruction, security.</li>
+  <li><strong>Controller cybersecurity log</strong> — entries read from the Brain or Brain AXIS controller and kept on the device: date and time, event (successful or rejected logins, rejected writes, parameter or network changes, clock changes, firmware updates), origin (phone, PLC, controller), access level, register addresses, electronic code of the controller. No names. Once personal access tickets are enabled, an entry will also hold the ticket number: a code that only OMS can link to the person. Purpose: cybersecurity of the machine and keeping the evidence required by the rules on products with digital elements and on machinery.</li>
+  <li><strong>Service interventions</strong> — only if the feature is used: start and end of the intervention, name of the user who opens and closes it, state of the head at the start and at the end. Purpose: documenting the work done on the machine.</li>
   <li><strong>Machine operating data</strong> — production and consumption counters, strapping head serial numbers, historical trends read from the controller or from the head NFC tag. Purpose: predictive maintenance and diagnostics.</li>
-  <li><strong>Approximate location</strong> — optional, kilometre-level accuracy, recorded when machine data is read. Purpose: knowing which site the machine data belongs to.</li>
+  <li><strong>Location</strong> — optional, precise or approximate as the user chooses, rounded by the app to about 100 metres, recorded when machine data is read. Purpose: knowing which site the machine data belongs to.</li>
 </ul>
 <p>Location is attached to <em>machine data</em>, never to user operations: the location field in the
 activity log is always empty. The location permission is optional; if denied, the app works normally and
 data is stored without location. No background location collection takes place.</p>
 
+<h2>3a. Technical fault and error reports</h2>
+<p>When communication with a head has a problem, the app notes it on the phone: type of problem, head (serial
+number, model, firmware version), app version and user name. The report leaves the phone only if you choose to
+send it: with the dedicated box, which is not ticked and which you can untick at any time in App settings, or by
+answering the request after a problem. Sending is an email to an OMS mailbox, so OMS also sees your email
+address. The file is encrypted: only OMS can open it. The same applies to the OMS copy of a head Snapshot. You
+share the readable copy of a Snapshot yourself, with whoever you choose.</p>
+
 <h2>4. Where the data goes</h2>
 <p>Data stays on the device, in the app's local storage, and is not transmitted to any server. System backup
-is disabled, so no automatic cloud copy is made. The app's only internet activity is downloading maintenance
-manuals and videos over HTTPS from a public repository hosted on GitHub; that hosting provider may record the
-requesting IP address in its technical logs. No user, machine or location data is sent with those requests.</p>
+is disabled, so no automatic cloud copy is made. Over HTTPS, from a public repository hosted on GitHub, the app
+downloads maintenance manuals and videos, firmware update files with the list of available versions, and the
+file with the minimum app version; that hosting provider may record the requesting IP address in its technical
+logs. No user, machine or location data is sent with those requests.</p>
+<p><strong>Remote support.</strong> Only when the user starts it, the app connects to the support server set in
+the app settings: for the length of the session, data read from the machine passes through that server,
+together with the device identifier. When requested remotely, changes to recipes, head parameters and motor
+parameters, the board save and restart commands, and enabling motor movement must be confirmed on the device.</p>
 
 <h2>5. Permissions</h2>
 <ul>
   <li><strong>Nearby devices (Bluetooth)</strong> — finding and connecting to the machine controller; explicitly declared as never used to derive location.</li>
-  <li><strong>Approximate location</strong> — optional; associating machine data with the site where the machine is.</li>
+  <li><strong>Location, precise or approximate</strong> — optional; associating machine data with the site where the machine is.</li>
   <li><strong>NFC</strong> — reading the strapping head tag, which also works with the machine powered off.</li>
-  <li><strong>Internet</strong> — downloading maintenance manuals and videos.</li>
+  <li><strong>Internet</strong> — downloading manuals, videos, firmware updates and the minimum app version; remote support, only when started by the user.</li>
 </ul>
+<p><strong>Camera.</strong> The app does <em>not</em> request the camera permission. To read the QR code
+printed on the controller label (which contains the board serial number, its Bluetooth address and the
+Bluetooth PIN) it uses the Google Play services code scanner (Google Code Scanner, Android only; the iOS
+version does not read the QR code and does not use the camera): the camera screen belongs to the system, opens
+only when the user taps "Read QR", and the app receives only the text of the code. No image is stored or
+transmitted by the app, and the PIN read is not stored. The scanner is a Google component (ML Kit): when it
+is used, Google may collect diagnostic and usage data about the scanner itself (for example device and app
+information, performance, configuration) under Google's privacy policy for Google Play services and ML Kit.
+The content of the scanned code and the camera images are not part of that data.</p>
 
 <h2>6. What the app does not do</h2>
 <p>No advertising, no third-party analytics or tracking, no profiling, no sale or disclosure of data to third
-parties, no automated decision-making with legal effects, no access to contacts, photos, microphone, camera or
-browsing history.</p>
+parties, no automated decision-making with legal effects, no access to contacts, photos, microphone or browsing
+history. No pictures are taken or stored: the camera is used only by the system scanner for the label QR
+(section 5).</p>
 
 <h2>7. Legal basis</h2>
 <p>Legitimate interest (Art. 6(1)(f) GDPR) in ensuring technical traceability of work carried out on
-industrial machinery, fault reconstruction and operational safety. Approximate location is collected only
+industrial machinery, fault reconstruction and operational safety. Location is collected only
 after explicit consent given through the Android system permission, which can be withdrawn at any time in
 device settings.</p>
 
 <h2>8. Retention</h2>
 <p>Data remains on the device for as long as the app is installed. <strong>Uninstalling the app permanently
-deletes</strong> the local storage, including the activity log. Records older than twelve months are deleted
-automatically.</p>
+deletes</strong> the local storage, including the activity log and the cybersecurity log. Automatic deletion of
+activity log records older than twelve months applies only to records already transferred to a central archive;
+today the app transfers no data, so the log stays on the device for as long as the app is installed. Entries
+of the cybersecurity log are not deleted automatically and are not removed when a head is removed from the
+app's list: they are kept as evidence.</p>
 
 <h2>9. Your rights</h2>
 <p>Rights under Articles 15 to 22 GDPR apply: access, rectification, erasure, restriction, objection and
@@ -232,7 +315,7 @@ evaluation; before any such feature is enabled this policy will be updated and u
 app.</p>
 </div>
 
-<footer>Brain Controller v4 — informativa privacy / privacy policy — v1.0, 19/08/2026.</footer>
+<footer>Brain Controller v4 — informativa privacy / privacy policy — v1.3, 27/12/2026 (v1.2: 18/11/2026; v1.1: 07/10/2026; v1.0: 19/08/2026).</footer>
 
 </body>
 </html>
